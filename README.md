@@ -1,56 +1,187 @@
-# CSN441 Mini Project: Waste Classification Using Images
+# ♻️ Waste Classification Using Deep Learning
 
-A beginner-friendly CNN image-classification project with six classes:
-`cardboard`, `glass`, `metal`, `paper`, `plastic`, `trash`.
+An image classification project that uses a **Convolutional Neural Network (CNN)** to automatically identify and categorize different types of waste. The project aims to demonstrate how deep learning and computer vision can contribute to smarter waste segregation and waste management.
 
-## Recommended setup
-- Python 3.10 or 3.11
-- Google Colab (recommended for training) or a computer with Python installed
-- A publicly available Garbage Classification image dataset arranged in class folders
+The model classifies waste images into six categories:
 
-## Dataset
-Download a six-class Garbage Classification dataset from Kaggle. One commonly used dataset is:
-https://www.kaggle.com/datasets/asdasdasasdas/garbage-classification
+**Cardboard | Glass | Metal | Paper | Plastic | Trash**
 
-Check the dataset's current folder structure and license/terms before use. The dataset should contain one folder per class. Folder names should be `cardboard`, `glass`, `metal`, `paper`, `plastic`, and `trash` (case-insensitive). If the downloaded dataset has an extra parent folder, point the script to the folder containing the six class folders.
+---
 
-Example:
+## 🚀 Project Overview
+
+Proper waste segregation is an important step towards effective recycling and environmental sustainability. Manually sorting waste can be time-consuming, which creates an opportunity for automated image-based classification.
+
+This project implements a CNN-based image classification system using TensorFlow and Keras. Users can provide an image of waste, and the trained model predicts its corresponding category.
+
+## ✨ Key Features
+
+- **Six-Class Classification:** Identifies cardboard, glass, metal, paper, plastic and trash.
+- **CNN-Based Model:** Uses a Convolutional Neural Network for image classification.
+- **Image Preprocessing:** Resizes and prepares images before model training.
+- **Data Augmentation:** Applies image transformations to improve training.
+- **Model Evaluation:** Evaluates model performance using accuracy, loss curves and a confusion matrix.
+- **Image Prediction:** Predicts the category of a new waste image.
+- **Streamlit Interface:** Provides a simple interface for interacting with the classification model.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| TensorFlow & Keras | CNN model development and training |
+| NumPy | Numerical operations |
+| Matplotlib | Visualization of training results |
+| Scikit-learn | Model evaluation |
+| Streamlit | User interface |
+
+## 📂 Project Structure
+
+```text
+Waste-Classification-CNN/
+│
+├── app.py                  # Streamlit application
+├── train.py                # CNN model training
+├── predict.py              # Image prediction
+├── evaluate.py             # Model evaluation
+├── prepare_dataset.py      # Dataset preparation
+├── requirements.txt        # Project dependencies
+├── README.md               # Project documentation
+│
+└── artifacts/              # Generated after training
+    ├── waste_classifier.keras
+    ├── class_names.json
+    ├── accuracy_curve.png
+    ├── loss_curve.png
+    └── confusion_matrix.png
 ```
-dataset/
-  cardboard/
-  glass/
-  metal/
-  paper/
-  plastic/
-  trash/
+
+## 📊 Dataset
+
+The project uses a six-class Garbage Classification image dataset.
+
+Dataset source: [Garbage Classification Dataset – Kaggle](https://www.kaggle.com/datasets/asdasdasasdas/garbage-classification)
+
+The six categories are:
+
+1. Cardboard
+2. Glass
+3. Metal
+4. Paper
+5. Plastic
+6. Trash
+
+The dataset should be organized into separate folders for each category before preprocessing.
+
+## ⚙️ Installation & Setup
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/yashikaarora15-ai/Waste-Classification-CNN.git
+cd Waste-Classification-CNN
 ```
 
-## Google Colab steps
-1. Open https://colab.research.google.com/
-2. Upload `prepare_dataset.py`, `train.py`, and `evaluate.py` or upload this ZIP and extract it.
-3. Upload/extract your dataset into the Colab working directory. For example, after extraction, set `SOURCE_DIR` to `/content/garbage_classification`.
-4. Run:
-```
-!python prepare_dataset.py --source /content/garbage_classification --output ./data
-!python train.py --data ./data --epochs 15
-!python evaluate.py --data ./data
-```
-5. Download the generated `artifacts/` folder. It contains the trained model, class names, plots and evaluation results.
+**2. Create a virtual environment (recommended)**
 
-If training is too slow, begin with `--epochs 5` to verify that everything works. For your final results, train for longer and record the actual outputs.
-
-## Run the Streamlit application
-After training, keep `artifacts/waste_classifier.keras` and `artifacts/class_names.json` in the project folder. Install requirements and run:
+```bash
+python -m venv .venv
 ```
+
+Activate it:
+
+Windows:
+```bash
+.venv\Scripts\activate
+```
+
+**3. Install dependencies**
+
+```bash
 pip install -r requirements.txt
+```
+
+## 🧠 Model Training
+
+The project uses a CNN architecture implemented with TensorFlow/Keras.
+
+Before training, prepare the dataset in the required folder structure.
+
+Run the following commands:
+
+```bash
+python prepare_dataset.py --source path/to/dataset --output ./data
+```
+
+Train the model:
+
+```bash
+python train.py --data ./data --epochs 15
+```
+
+Evaluate the trained model:
+
+```bash
+python evaluate.py --data ./data
+```
+
+The training process generates model artifacts, including the trained model, class names and evaluation visualizations.
+
+**Note:** Model performance depends on the dataset, preprocessing and training configuration.
+
+## 🖥️ Running the Application
+
+After training, ensure that the generated model and class names are available in the required `artifacts/` directory.
+
+Run:
+
+```bash
 streamlit run app.py
 ```
-Open the local URL shown in the terminal, usually http://localhost:8501.
 
-## Run prediction from terminal
-```
+The application will open in your browser, usually at:
+
+`http://localhost:8501`
+
+## 🔍 Making Predictions
+
+To classify an individual image through the terminal:
+
+```bash
 python predict.py --image path/to/your_test_image.jpg
 ```
 
-## Important academic note
-Do not copy sample accuracy values from anywhere. Your accuracy, loss, classification report and confusion matrix must come from your own training and test run. Keep a record of your dataset source, number of images, training settings and actual results. The model is an image classifier and may predict incorrectly on images unlike its training dataset.
+The model processes the input image and predicts its waste category.
+
+## 📈 Model Evaluation
+
+The project includes evaluation scripts and visualizations to understand model performance.
+
+Evaluation includes:
+
+- Training and validation accuracy.
+- Training and validation loss.
+- Confusion matrix.
+- Classification performance across waste categories.
+
+Actual evaluation results should be generated by running the model on the prepared dataset.
+
+## 🔮 Future Improvements
+
+- Expand the dataset with more diverse waste images.
+- Improve classification performance through model optimization.
+- Explore transfer learning using pretrained CNN architectures.
+- Deploy the application for easier accessibility.
+- Extend the classification system to support additional waste categories.
+
+## 👩‍💻 Author
+
+**Yashika Arora**
+
+B.Tech – Computer Science & Engineering
+
+GitHub: [@yashikaarora15-ai](https://github.com/yashikaarora15-ai)
+
+---
+
+*This project was developed as part of an academic mini-project to explore deep learning, computer vision and automated waste classification.*
